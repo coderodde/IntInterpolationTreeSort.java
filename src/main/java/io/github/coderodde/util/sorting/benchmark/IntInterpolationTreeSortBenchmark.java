@@ -2,17 +2,15 @@ package io.github.coderodde.util.sorting.benchmark;
 
 import io.github.coderodde.util.sorting.IntInterpolationTreeSort;
 import io.github.coderodde.util.sorting.IntTreeSort;
+import static io.github.coderodde.util.sorting.Misc.getDenseRandomElementArray;
+import static io.github.coderodde.util.sorting.Misc.getEqualElementArray;
+import static io.github.coderodde.util.sorting.Misc.getSparceRandomElementArray;
 import java.util.Arrays;
-import java.util.Random;
 
 /**
  *
  */
 public final class IntInterpolationTreeSortBenchmark {
-    
-    private static final int ARRAY_LENGTH = 5_000_000;
-    private static final int UPPER_BOUND  = 1_000;
-    private static final Random RANDOM    = new Random(13L);
     
     private IntInterpolationTreeSortBenchmark() {}
     
@@ -78,35 +76,5 @@ public final class IntInterpolationTreeSortBenchmark {
             "Algorithms agree: " + 
             (Arrays.equals(array1, array2) && 
              Arrays.equals(array1, array3)));
-    }
-    
-    private static int[] getEqualElementArray() {
-        int[] array = new int[ARRAY_LENGTH];
-        
-        for (int i = 0; i < array.length; ++i) {
-            array[i] = 2;
-        }
-        
-        return array;
-    }
-    
-    private static int[] getSparceRandomElementArray() {
-        int[] array = new int[ARRAY_LENGTH];
-        
-        for (int i = 0; i < array.length; ++i) {
-            array[i] = RANDOM.nextInt();
-        }
-        
-        return array;
-    }
-    
-    private static int[] getDenseRandomElementArray() {
-        int[] array = new int[ARRAY_LENGTH];
-        
-        for (int i = 0; i < array.length; ++i) {
-            array[i] = RANDOM.nextInt(UPPER_BOUND);
-        }
-        
-        return array;
     }
 }
