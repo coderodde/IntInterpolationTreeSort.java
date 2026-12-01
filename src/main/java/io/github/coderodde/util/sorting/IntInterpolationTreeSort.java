@@ -68,7 +68,6 @@ public final class IntInterpolationTreeSort {
         
         long valueRange     = (long) max - min + 1L;
         int numberOfBuckets = log2(rangeLength);
-        int bucketSize      = rangeLength / numberOfBuckets;
         TreeNode[] buckets  = new TreeNode[ numberOfBuckets];
         
         for (int i = from; i < to; ++i) {
@@ -77,7 +76,7 @@ public final class IntInterpolationTreeSort {
             int bucketIndex = computeBucketIndex(element, 
                                                  min,
                                                  valueRange,
-                                                 bucketSize);
+                                                 numberOfBuckets);
             
             insertIntoBucket(buckets,
                              bucketIndex, 
