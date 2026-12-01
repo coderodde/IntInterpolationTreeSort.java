@@ -67,8 +67,8 @@ public final class IntInterpolationTreeSort {
         }
         
         long valueRange     = (long) max - min + 1L;
-        int numberOfBuckets = log2(rangeLength);
-        TreeNode[] buckets  = new TreeNode[ numberOfBuckets];
+        int numberOfBuckets = (int) Math.ceil(Math.sqrt(rangeLength));
+        TreeNode[] buckets  = new TreeNode[numberOfBuckets];
         
         for (int i = from; i < to; ++i) {
             int element = array[i];
@@ -119,10 +119,6 @@ public final class IntInterpolationTreeSort {
         
         stats[MIN] = min;
         stats[MAX] = max;
-    }
-    
-    private static int log2(int value) {
-        return (int)(Math.log(value) / Math.log(2.0));
     }
     
     private static void insertIntoBucket(TreeNode[] buckets, 
