@@ -7,9 +7,6 @@ import static io.github.coderodde.util.sorting.Misc.getEqualElementArray;
 import static io.github.coderodde.util.sorting.Misc.getSparceRandomElementArray;
 import java.util.Arrays;
 
-/**
- *
- */
 public final class IntInterpolationTreeSortBenchmark {
     
     private IntInterpolationTreeSortBenchmark() {}

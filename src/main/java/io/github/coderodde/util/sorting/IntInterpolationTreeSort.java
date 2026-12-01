@@ -11,6 +11,8 @@ public final class IntInterpolationTreeSort {
 
     private static final int MIN = 0;
     private static final int MAX = 1;
+    
+    private IntInterpolationTreeSort() {}
 
     // The AVL-tree node class.
     private static final class TreeNode {

@@ -2,9 +2,6 @@ package io.github.coderodde.util.sorting;
 
 import java.util.Random;
 
-/**
- *
- */
 public final class Misc {
     
     private static final int ARRAY_LENGTH = 5_000_000;
